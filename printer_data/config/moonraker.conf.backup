@@ -5,12 +5,13 @@ klippy_uds_address: /home/wilsonm/printer_data/comms/klippy.sock
 
 [authorization]
 trusted_clients:
-    192.168.0.0/16
+    10.168.0.0/16
     10.0.0.0/8
     127.0.0.0/8
     169.254.0.0/16
     172.16.0.0/12
     192.168.0.0/16
+    FC00::/7
     FE80::/10
     ::1/128
 cors_domains:
@@ -34,6 +35,8 @@ path: /home/wilsonm/mainsail
 repo: mainsail-crew/mainsail
 channel: stable
 type: web
+persistent_files:
+    config.json
 
 [update_manager mainsail-config]
 managed_services: klipper
@@ -47,12 +50,5 @@ path: /home/wilsonm/fluidd
 repo: fluidd-core/fluidd
 channel: stable
 type: web
-
-[update_manager KlipperScreen]
-install_script: /home/wilsonm/KlipperScreen/scripts/KlipperScreen-install.sh
-requirements: /home/wilsonm/KlipperScreen/scripts/KlipperScreen-requirements.txt
-env: /home/wilsonm/.KlipperScreen-env/bin/python
-managed_services: KlipperScreen
-origin: https://github.com/KlipperScreen/KlipperScreen.git
-path: /home/wilsonm/KlipperScreen
-type: git_repo
+persistent_files:
+    config.json
